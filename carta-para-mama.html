@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fff7f1">
+  <title>Una carta para mamá</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #503c3b;
+      --muted: #866c68;
+      --rose: #d65f75;
+      --paper: #fffdfa;
+      --petal: #f3a5b3;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      padding: 48px 20px;
+      color: var(--ink);
+      background:
+        radial-gradient(ellipse at 8% 12%, #f9dfe1 0, transparent 26rem),
+        radial-gradient(ellipse at 95% 88%, #f8e6d6 0, transparent 30rem),
+        #fff7f1;
+      font-family: Georgia, "Times New Roman", serif;
+    }
+
+    .letter {
+      position: relative;
+      width: min(100%, 760px);
+      margin: 0 auto;
+      padding: clamp(30px, 7vw, 68px);
+      overflow: hidden;
+      background: var(--paper);
+      border: 1px solid #f1dfd9;
+      border-radius: 24px;
+      box-shadow: 0 24px 70px #754b3d1c;
+    }
+
+    .top-decoration {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
+      margin-bottom: 20px;
+    }
+
+    .eyebrow {
+      margin: 0;
+      color: var(--muted);
+      font-family: Arial, sans-serif;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-align: center;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 0;
+      color: #74494b;
+      font-size: clamp(2.4rem, 8vw, 4.5rem);
+      font-weight: 400;
+      line-height: 1.05;
+      text-align: center;
+    }
+
+    .greeting {
+      margin: 36px 0 16px;
+      color: var(--rose);
+      font-size: 1.35rem;
+      font-style: italic;
+    }
+
+    .message {
+      font-size: 1.12rem;
+      line-height: 1.9;
+    }
+
+    .message p {
+      margin: 0 0 18px;
+    }
+
+    .photos {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin: 34px 0;
+    }
+
+    .photo {
+      margin: 0;
+    }
+
+    .photo img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      border: 7px solid white;
+      border-radius: 16px;
+      background: linear-gradient(145deg, #f8e1de, #f4e8d8);
+      box-shadow: 0 5px 18px #754b3d20;
+    }
+
+    .photo figcaption {
+      margin-top: 9px;
+      color: var(--muted);
+      font-size: 0.88rem;
+      font-style: italic;
+      text-align: center;
+    }
+
+    .closing {
+      margin-top: 28px;
+      text-align: right;
+    }
+
+    .closing p {
+      margin: 0 0 8px;
+      font-size: 1.1rem;
+    }
+
+    .signature {
+      color: var(--rose);
+      font-size: 1.8rem;
+      font-style: italic;
+    }
+
+    .heart {
+      display: inline-block;
+      color: var(--rose);
+      font-family: Arial, sans-serif;
+      font-size: 2rem;
+      animation: heartbeat 1.5s ease-in-out infinite;
+    }
+
+    .flower {
+      position: relative;
+      width: 38px;
+      height: 38px;
+      flex: 0 0 38px;
+      animation: sway 3s ease-in-out infinite;
+    }
+
+    .petal {
+      position: absolute;
+      top: 3px;
+      left: 13px;
+      width: 13px;
+      height: 19px;
+      border-radius: 50% 50% 45% 45%;
+      background: var(--petal);
+      transform-origin: 6px 16px;
+    }
+
+    .petal:nth-child(1) { transform: rotate(0deg) translateY(-4px); }
+    .petal:nth-child(2) { transform: rotate(72deg) translateY(-4px); }
+    .petal:nth-child(3) { transform: rotate(144deg) translateY(-4px); }
+    .petal:nth-child(4) { transform: rotate(216deg) translateY(-4px); }
+    .petal:nth-child(5) { transform: rotate(288deg) translateY(-4px); }
+
+    .flower-center {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: #f2c96c;
+    }
+
+    .divider {
+      width: 70px;
+      height: 1px;
+      margin: 30px auto;
+      background: #e8c9c4;
+    }
+
+    @keyframes heartbeat {
+      0%, 35%, 100% { transform: scale(1); }
+      17% { transform: scale(1.2); }
+      25% { transform: scale(1.04); }
+    }
+
+    @keyframes sway {
+      0%, 100% { transform: rotate(-7deg); }
+      50% { transform: rotate(7deg); }
+    }
+
+    @media (max-width: 520px) {
+      body {
+        padding: 20px 12px;
+      }
+
+      .photos {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+
+      .photo img {
+        aspect-ratio: 4 / 3;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="letter">
+    <div class="top-decoration" aria-hidden="true">
+      <div class="flower">
+        <span class="petal"></span><span class="petal"></span><span class="petal"></span>
+        <span class="petal"></span><span class="petal"></span><span class="flower-center"></span>
+      </div>
+      <p class="eyebrow">Con todo mi amor</p>
+      <div class="flower">
+        <span class="petal"></span><span class="petal"></span><span class="petal"></span>
+        <span class="petal"></span><span class="petal"></span><span class="flower-center"></span>
+      </div>
+    </div>
+
+    <!-- Puedes cambiar el título y el saludo por el nombre de tu mamá. -->
+    <h1>Para mamá</h1>
+    <p class="greeting">Querida madrecita:</p>
+
+    <!-- Reemplaza estos párrafos con tu propio mensaje. Puedes añadir o quitar párrafos. -->
+    <section class="message">
+      <p>
+        Gracias por estar siempre a mi lado, por tu cariño infinito y por hacer
+        que cualquier lugar se sienta como hogar.
+      </p>
+      <p>
+        Quiero que sepas cuánto te quiero y lo agradecida que estoy por cada
+        abrazo, cada consejo y cada momento compartido. Eres una persona muy
+        especial para mí.
+        Por eso, hoy 21 de Diciembre del 2026, un día en el que naciste,
+        quiero dedicarte estas palabras y recordarte lo importante que eres en mi vida.
+
+      </p>
+    </section>
+
+    <div class="divider" aria-hidden="true"></div>
+
+    <!-- Guarda tus fotos en una carpeta llamada "fotos" junto a este archivo.
+         Luego cambia los nombres de archivo y los textos alternativos. -->
+<section class="photos" aria-label="Nuestros recuerdos">
+      <figure class="photo">
+        <img src="fotos/foto3.jpeg" alt="Un recuerdo bonito con mamá">
+        <figcaption>Un recuerdo para guardar siempre</figcaption>
+      </figure>
+      <figure class="photo">
+        <img src="fotos/foto2.jpeg" alt="Un momento feliz en familia">
+        <figcaption>De esos momentos que me hacen feliz</figcaption>
+      </figure>
+      <figure class="photo">
+        <img src="fotos/foto1.jpeg" alt="Una foto especial de mamá">
+        <figcaption>Siempre juntas en mi corazón</figcaption>
+      </figure>
+    </section>
+
+    <!-- Cambia esta despedida y firma por las tuyas. -->
+    <section class="closing">
+      <p>Te quiero hoy y siempre</p>
+      <div class="signature">Tu hija</div>
+    </section>
+
+    <div class="top-decoration" aria-hidden="true" style="margin-top: 26px; margin-bottom: 0">
+      <span class="heart">♥</span>
+    </div>
+  </main>
+</body>
+</html>
